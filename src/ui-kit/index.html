@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UI Kit de SICRA: botones, formularios, tarjetas y badges.">
+  <title>UI Kit | SICRA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="demo-header">
+    <div class="container">
+      <h1>SICRA · UI Kit</h1>
+      <p>Componentes reutilizables del Sistema de Control de Rescate y Adopción Animal.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BOTONES -->
+    <section class="demo-section">
+      <h2>Botones</h2>
+      <div class="demo-box row">
+        <button class="btn btn-primary" type="button">Reportar rescate</button>
+        <button class="btn btn-secondary" type="button">Ver casos</button>
+        <button class="btn btn-danger" type="button">Cancelar reporte</button>
+        <button class="btn btn-primary" type="button" disabled>Deshabilitado</button>
+      </div>
+    </section>
+
+    <!-- FORMULARIOS -->
+    <section class="demo-section">
+      <h2>Formularios</h2>
+      <form class="demo-box" onsubmit="return false">
+        <div class="form-group">
+          <label class="form-label" for="titulo">Título del caso *</label>
+          <input class="form-control" id="titulo" type="text" placeholder="Ej.: Perro café en la vía principal">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="categoria">Categoría *</label>
+          <select class="form-control" id="categoria">
+            <option value="">-- Selecciona una categoría --</option>
+            <option>Perros</option>
+            <option>Gatos</option>
+            <option>Aves</option>
+            <option>Fauna silvestre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="urgencia">Urgencia médica *</label>
+          <select class="form-control" id="urgencia">
+            <option>Alta</option>
+            <option>Media</option>
+            <option>Baja</option>
+          </select>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">Enviar reporte</button>
+          <button class="btn btn-secondary" type="reset">Limpiar formulario</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TARJETAS -->
+    <section class="demo-section">
+      <h2>Tarjetas de casos</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-img" role="img" aria-label="Espacio para la foto del animal"></div>
+          <div class="card-body">
+            <h3 class="card-title">Rocky</h3>
+            <p class="card-text">Perro · Av. Principal, sector sur. Reportado el 05/11/2026.</p>
+            <span class="badge badge-alta">Urgencia alta</span>
+            <span class="badge badge-veterinaria">En atención veterinaria</span>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary" type="button">Ver caso</button>
+            <button class="btn btn-secondary" type="button">Historial</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img" role="img" aria-label="Espacio para la foto del animal"></div>
+          <div class="card-body">
+            <h3 class="card-title">Luna</h3>
+            <p class="card-text">Gato · Parque central. Reportada el 02/11/2026.</p>
+            <span class="badge badge-media">Urgencia media</span>
+            <span class="badge badge-disponible">Disponible para adopción</span>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-primary" type="button">Adoptar</button>
+            <button class="btn btn-danger" type="button">Archivar</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- BADGES -->
+    <section class="demo-section">
+      <h2>Badges</h2>
+      <div class="demo-box">
+        <h3>Urgencia</h3>
+        <div class="row">
+          <span class="badge badge-alta">Alta</span>
+          <span class="badge badge-media">Media</span>
+          <span class="badge badge-baja">Baja</span>
+        </div>
+        <h3 style="margin-top: var(--space-3)">Estado del caso</h3>
+        <div class="row">
+          <span class="badge badge-reportado">Reportado</span>
+          <span class="badge badge-en-rescate">En rescate</span>
+          <span class="badge badge-veterinaria">En atención veterinaria</span>
+          <span class="badge badge-disponible">Disponible para adopción</span>
+          <span class="badge badge-adoptado">Adoptado</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
