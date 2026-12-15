@@ -5,24 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Listado de casos de rescate registrados en SICRA.">
   <title>Casos registrados | SICRA - Control de Rescate y Adopción</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ui-kit/style.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
 
-  <header>
-    <img src="assets/img/logo.png" alt="Logo de SICRA" width="64" height="64">
-    <h1>SICRA</h1>
-    <p>Sistema de Control de Rescate y Adopción Animal</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/img/logo.png" alt="Logo de SICRA" width="56" height="56">
+        <div>
+          <h1>SICRA</h1>
+          <p>Sistema de Control de Rescate y Adopción Animal</p>
+        </div>
+      </div>
 
-    <nav aria-label="Menú principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="reportar.html">Reportar rescate</a></li>
-        <li><a href="rescates.html" aria-current="page">Casos registrados</a></li>
-      </ul>
-    </nav>
+      <nav aria-label="Menú principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="reportar.html">Reportar rescate</a></li>
+          <li><a href="rescates.html" aria-current="page">Casos registrados</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="container">
 
     <section aria-labelledby="titulo-listado">
       <h2 id="titulo-listado">Casos de rescate registrados</h2>
@@ -31,9 +41,11 @@
         <a href="reportar.html">Reportar rescate</a>.
       </p>
 
-      <article>
-        <h3>Tabla de casos</h3>
-        <table>
+      <article class="card">
+        <div class="card-body">
+        <h3 class="card-title">Tabla de casos</h3>
+        <div class="table-wrap">
+        <table class="table">
           <caption>Listado de casos de rescate</caption>
           <thead>
             <tr>
@@ -49,147 +61,157 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row">001</th>
-              <td>Rocky</td>
-              <td>Perros</td>
-              <td>Av. Principal, sector sur</td>
-              <td><time datetime="2026-11-05">05/11/2026</time></td>
-              <td>Alta</td>
-              <td>En atención veterinaria</td>
-              <td>Dra. Pérez</td>
+              <th scope="row" data-label="N.º">001</th>
+              <td data-label="Caso">Rocky</td>
+              <td data-label="Categoría">Perros</td>
+              <td data-label="Ubicación">Av. Principal, sector sur</td>
+              <td data-label="Fecha"><time datetime="2026-11-05">05/11/2026</time></td>
+              <td data-label="Urgencia"><span class="badge badge-alta">Alta</span></td>
+              <td data-label="Estado"><span class="badge badge-veterinaria">En atención veterinaria</span></td>
+              <td data-label="Responsable">Dra. Pérez</td>
             </tr>
             <tr>
-              <th scope="row">002</th>
-              <td>Luna</td>
-              <td>Gatos</td>
-              <td>Parque central</td>
-              <td><time datetime="2026-11-02">02/11/2026</time></td>
-              <td>Media</td>
-              <td>Disponible para adopción</td>
-              <td>Carlos Mora</td>
+              <th scope="row" data-label="N.º">002</th>
+              <td data-label="Caso">Luna</td>
+              <td data-label="Categoría">Gatos</td>
+              <td data-label="Ubicación">Parque central</td>
+              <td data-label="Fecha"><time datetime="2026-11-02">02/11/2026</time></td>
+              <td data-label="Urgencia"><span class="badge badge-media">Media</span></td>
+              <td data-label="Estado"><span class="badge badge-disponible">Disponible para adopción</span></td>
+              <td data-label="Responsable">Carlos Mora</td>
             </tr>
             <tr>
-              <th scope="row">003</th>
-              <td>Búho de campanario</td>
-              <td>Fauna Silvestre</td>
-              <td>Zona rural, vía a la costa</td>
-              <td><time datetime="2026-11-08">08/11/2026</time></td>
-              <td>Alta</td>
-              <td>En rescate</td>
-              <td>Ana Torres</td>
+              <th scope="row" data-label="N.º">003</th>
+              <td data-label="Caso">Búho de campanario</td>
+              <td data-label="Categoría">Fauna Silvestre</td>
+              <td data-label="Ubicación">Zona rural, vía a la costa</td>
+              <td data-label="Fecha"><time datetime="2026-11-08">08/11/2026</time></td>
+              <td data-label="Urgencia"><span class="badge badge-alta">Alta</span></td>
+              <td data-label="Estado"><span class="badge badge-en-rescate">En rescate</span></td>
+              <td data-label="Responsable">Ana Torres</td>
             </tr>
             <tr>
-              <th scope="row">004</th>
-              <td>Gato naranja herido</td>
-              <td>Gatos</td>
-              <td>Sector norte</td>
-              <td><time datetime="2026-11-10">10/11/2026</time></td>
-              <td>Alta</td>
-              <td>Reportado</td>
-              <td>Sin asignar</td>
+              <th scope="row" data-label="N.º">004</th>
+              <td data-label="Caso">Gato naranja herido</td>
+              <td data-label="Categoría">Gatos</td>
+              <td data-label="Ubicación">Sector norte</td>
+              <td data-label="Fecha"><time datetime="2026-11-10">10/11/2026</time></td>
+              <td data-label="Urgencia"><span class="badge badge-alta">Alta</span></td>
+              <td data-label="Estado"><span class="badge badge-reportado">Reportado</span></td>
+              <td data-label="Responsable">Sin asignar</td>
             </tr>
             <tr>
-              <th scope="row">005</th>
-              <td>Manchas</td>
-              <td>Perros</td>
-              <td>Mercado municipal</td>
-              <td><time datetime="2026-10-28">28/10/2026</time></td>
-              <td>Baja</td>
-              <td>Adoptado</td>
-              <td>Carlos Mora</td>
+              <th scope="row" data-label="N.º">005</th>
+              <td data-label="Caso">Manchas</td>
+              <td data-label="Categoría">Perros</td>
+              <td data-label="Ubicación">Mercado municipal</td>
+              <td data-label="Fecha"><time datetime="2026-10-28">28/10/2026</time></td>
+              <td data-label="Urgencia"><span class="badge badge-baja">Baja</span></td>
+              <td data-label="Estado"><span class="badge badge-adoptado">Adoptado</span></td>
+              <td data-label="Responsable">Carlos Mora</td>
             </tr>
             <tr>
-              <th scope="row">006</th>
-              <td>Pico Azul</td>
-              <td>Aves</td>
-              <td>Plaza San Francisco</td>
-              <td><time datetime="2026-11-07">07/11/2026</time></td>
-              <td>Media</td>
-              <td>En atención veterinaria</td>
-              <td>Dra. Pérez</td>
+              <th scope="row" data-label="N.º">006</th>
+              <td data-label="Caso">Pico Azul</td>
+              <td data-label="Categoría">Aves</td>
+              <td data-label="Ubicación">Plaza San Francisco</td>
+              <td data-label="Fecha"><time datetime="2026-11-07">07/11/2026</time></td>
+              <td data-label="Urgencia"><span class="badge badge-media">Media</span></td>
+              <td data-label="Estado"><span class="badge badge-veterinaria">En atención veterinaria</span></td>
+              <td data-label="Responsable">Dra. Pérez</td>
             </tr>
             <tr>
-              <th scope="row">007</th>
-              <td>Copito</td>
-              <td>Conejos y roedores</td>
-              <td>Urbanización Los Álamos</td>
-              <td><time datetime="2026-11-06">06/11/2026</time></td>
-              <td>Baja</td>
-              <td>Disponible para adopción</td>
-              <td>Ana Torres</td>
+              <th scope="row" data-label="N.º">007</th>
+              <td data-label="Caso">Copito</td>
+              <td data-label="Categoría">Conejos y roedores</td>
+              <td data-label="Ubicación">Urbanización Los Álamos</td>
+              <td data-label="Fecha"><time datetime="2026-11-06">06/11/2026</time></td>
+              <td data-label="Urgencia"><span class="badge badge-baja">Baja</span></td>
+              <td data-label="Estado"><span class="badge badge-disponible">Disponible para adopción</span></td>
+              <td data-label="Responsable">Ana Torres</td>
             </tr>
             <tr>
-              <th scope="row">008</th>
-              <td>Iguana verde</td>
-              <td>Reptiles y anfibios</td>
-              <td>Parque Samanes</td>
-              <td><time datetime="2026-11-04">04/11/2026</time></td>
-              <td>Media</td>
-              <td>En rescate</td>
-              <td>Luis Andrade</td>
+              <th scope="row" data-label="N.º">008</th>
+              <td data-label="Caso">Iguana verde</td>
+              <td data-label="Categoría">Reptiles y anfibios</td>
+              <td data-label="Ubicación">Parque Samanes</td>
+              <td data-label="Fecha"><time datetime="2026-11-04">04/11/2026</time></td>
+              <td data-label="Urgencia"><span class="badge badge-media">Media</span></td>
+              <td data-label="Estado"><span class="badge badge-en-rescate">En rescate</span></td>
+              <td data-label="Responsable">Luis Andrade</td>
             </tr>
             <tr>
-              <th scope="row">009</th>
-              <td>Canela</td>
-              <td>Caballos y equinos</td>
-              <td>Camino rural, km 12</td>
-              <td><time datetime="2026-11-03">03/11/2026</time></td>
-              <td>Alta</td>
-              <td>En atención veterinaria</td>
-              <td>Dr. Salazar</td>
+              <th scope="row" data-label="N.º">009</th>
+              <td data-label="Caso">Canela</td>
+              <td data-label="Categoría">Caballos y equinos</td>
+              <td data-label="Ubicación">Camino rural, km 12</td>
+              <td data-label="Fecha"><time datetime="2026-11-03">03/11/2026</time></td>
+              <td data-label="Urgencia"><span class="badge badge-alta">Alta</span></td>
+              <td data-label="Estado"><span class="badge badge-veterinaria">En atención veterinaria</span></td>
+              <td data-label="Responsable">Dr. Salazar</td>
             </tr>
             <tr>
-              <th scope="row">010</th>
-              <td>Pepa</td>
-              <td>Animales de granja</td>
-              <td>Mercado de abastos</td>
-              <td><time datetime="2026-10-30">30/10/2026</time></td>
-              <td>Baja</td>
-              <td>Adoptado</td>
-              <td>Carlos Mora</td>
+              <th scope="row" data-label="N.º">010</th>
+              <td data-label="Caso">Pepa</td>
+              <td data-label="Categoría">Animales de granja</td>
+              <td data-label="Ubicación">Mercado de abastos</td>
+              <td data-label="Fecha"><time datetime="2026-10-30">30/10/2026</time></td>
+              <td data-label="Urgencia"><span class="badge badge-baja">Baja</span></td>
+              <td data-label="Estado"><span class="badge badge-adoptado">Adoptado</span></td>
+              <td data-label="Responsable">Carlos Mora</td>
             </tr>
           </tbody>
         </table>
+        </div>
+        </div>
       </article>
     </section>
 
+    <div class="info-grid">
     <section aria-labelledby="titulo-estados">
       <h2 id="titulo-estados">Estados de un caso</h2>
-      <article>
-        <h3>Flujo del rescate</h3>
-        <ol>
+      <article class="card">
+        <div class="card-body">
+        <h3 class="card-title">Flujo del rescate</h3>
+        <ol class="flow">
           <li>Reportado</li>
           <li>En rescate</li>
           <li>En atención veterinaria</li>
           <li>Disponible para adopción</li>
           <li>Adoptado</li>
         </ol>
+        </div>
       </article>
     </section>
 
     <section aria-labelledby="titulo-urgencia">
       <h2 id="titulo-urgencia">Niveles de urgencia</h2>
-      <article>
-        <h3>Leyenda</h3>
-        <dl>
-          <dt>Alta</dt>
+      <article class="card">
+        <div class="card-body">
+        <h3 class="card-title">Leyenda</h3>
+        <dl class="legend">
+          <dt><span class="badge badge-alta">Alta</span></dt>
           <dd>Requiere atención médica inmediata.</dd>
-          <dt>Media</dt>
+          <dt><span class="badge badge-media">Media</span></dt>
           <dd>Necesita evaluación veterinaria en pocos días.</dd>
-          <dt>Baja</dt>
+          <dt><span class="badge badge-baja">Baja</span></dt>
           <dd>Sin riesgo inmediato; seguimiento regular.</dd>
         </dl>
+        </div>
       </article>
     </section>
+    </div>
 
   </main>
 
-  <footer>
+  <footer class="site-footer">
+    <div class="container">
     <p>&copy; 2026 SICRA – Sistema de Control de Rescate y Adopción Animal.</p>
     <address>
       Contacto: <a href="mailto:contacto@sicra.example">contacto@sicra.example</a> |
       Tel.: 04 000 0000 | Guayaquil, Ecuador
     </address>
+  </div>
   </footer>
 
 </body>

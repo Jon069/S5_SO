@@ -5,24 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Formulario para reportar un nuevo animal rescatado en SICRA.">
   <title>Reportar rescate | SICRA - Control de Rescate y Adopción</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="ui-kit/style.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
 
-  <header>
-    <img src="assets/img/logo.png" alt="Logo de SICRA" width="64" height="64">
-    <h1>SICRA</h1>
-    <p>Sistema de Control de Rescate y Adopción Animal</p>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="assets/img/logo.png" alt="Logo de SICRA" width="56" height="56">
+        <div>
+          <h1>SICRA</h1>
+          <p>Sistema de Control de Rescate y Adopción Animal</p>
+        </div>
+      </div>
 
-    <nav aria-label="Menú principal">
-      <ul>
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="reportar.html" aria-current="page">Reportar rescate</a></li>
-        <li><a href="rescates.html">Casos registrados</a></li>
-      </ul>
-    </nav>
+      <nav aria-label="Menú principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="reportar.html" aria-current="page">Reportar rescate</a></li>
+          <li><a href="rescates.html">Casos registrados</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="container">
 
     <section aria-labelledby="titulo-reporte">
       <h2 id="titulo-reporte">Reportar un animal rescatado</h2>
@@ -30,22 +40,23 @@
         Completa los datos del caso. Los campos marcados con <strong>*</strong> son obligatorios.
       </p>
 
-      <article>
-        <h3>Formulario de reporte</h3>
+      <article class="card">
+        <div class="card-body">
+        <h3 class="card-title">Formulario de reporte</h3>
         <form action="#" method="post">
 
           <fieldset>
             <legend>Datos del caso</legend>
 
-            <p>
-              <label for="titulo">Título del caso o nombre provisional *</label><br>
-              <input type="text" id="titulo" name="titulo" maxlength="80"
+            <div class="form-group">
+              <label class="form-label" for="titulo">Título del caso o nombre provisional *</label>
+              <input class="form-control" type="text" id="titulo" name="titulo" maxlength="80"
                      placeholder="Ej.: Perro café en la vía principal" required>
-            </p>
+            </div>
 
-            <p>
-              <label for="categoria">Categoría *</label><br>
-              <select id="categoria" name="categoria" required>
+            <div class="form-group">
+              <label class="form-label" for="categoria">Categoría *</label>
+              <select class="form-control" id="categoria" name="categoria" required>
                 <option value="">-- Selecciona una categoría --</option>
                 <optgroup label="Mascotas">
                   <option value="perros">Perros</option>
@@ -64,91 +75,100 @@
                 </optgroup>
                 <option value="otros">Otros</option>
               </select>
-            </p>
+            </div>
 
-            <p>
-              <label for="ubicacion">Ubicación donde fue encontrado *</label><br>
-              <input type="text" id="ubicacion" name="ubicacion" maxlength="120"
+            <div class="form-group">
+              <label class="form-label" for="ubicacion">Ubicación donde fue encontrado *</label>
+              <input class="form-control" type="text" id="ubicacion" name="ubicacion" maxlength="120"
                      placeholder="Dirección o punto de referencia" required>
-            </p>
+            </div>
 
-            <p>
-              <label for="fecha">Fecha del hallazgo *</label><br>
-              <input type="date" id="fecha" name="fecha" required>
-            </p>
+            <div class="form-group">
+              <label class="form-label" for="fecha">Fecha del hallazgo *</label>
+              <input class="form-control" type="date" id="fecha" name="fecha" required>
+            </div>
           </fieldset>
 
           <fieldset>
             <legend>Urgencia médica *</legend>
 
-            <p>
+            <div class="form-check">
               <input type="radio" id="urgencia-alta" name="urgencia" value="alta" required>
               <label for="urgencia-alta">Alta</label>
-            </p>
-            <p>
+            </div>
+            <div class="form-check">
               <input type="radio" id="urgencia-media" name="urgencia" value="media">
               <label for="urgencia-media">Media</label>
-            </p>
-            <p>
+            </div>
+            <div class="form-check">
               <input type="radio" id="urgencia-baja" name="urgencia" value="baja">
               <label for="urgencia-baja">Baja</label>
-            </p>
+            </div>
           </fieldset>
 
           <fieldset>
             <legend>Estado en que se encontró</legend>
 
-            <p>
-              <label for="descripcion">Descripción detallada *</label><br>
-              <textarea id="descripcion" name="descripcion" rows="6" cols="50"
+            <div class="form-group">
+              <label class="form-label" for="descripcion">Descripción detallada *</label>
+              <textarea class="form-control" id="descripcion" name="descripcion" rows="6"
                         maxlength="500" required
                         placeholder="Describe heridas, comportamiento, signos visibles, etc."></textarea>
-            </p>
+            </div>
           </fieldset>
 
           <fieldset>
             <legend>Contacto de quien reporta</legend>
 
-            <p>
-              <label for="reportante">Nombre</label><br>
-              <input type="text" id="reportante" name="reportante" maxlength="80">
-            </p>
+            <div class="form-group">
+              <label class="form-label" for="reportante">Nombre</label>
+              <input class="form-control" type="text" id="reportante" name="reportante" maxlength="80">
+            </div>
 
-            <p>
-              <label for="telefono">Teléfono o correo</label><br>
-              <input type="text" id="telefono" name="telefono" maxlength="80">
-            </p>
+            <div class="form-group">
+              <label class="form-label" for="telefono">Teléfono o correo</label>
+              <input class="form-control" type="text" id="telefono" name="telefono" maxlength="80">
+            </div>
           </fieldset>
 
-          <p>
-            <button type="submit">Enviar reporte</button>
-            <button type="reset">Limpiar formulario</button>
-          </p>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Enviar reporte</button>
+            <button class="btn btn-secondary" type="reset">Limpiar formulario</button>
+          </div>
 
         </form>
+        </div>
       </article>
     </section>
 
     <section aria-labelledby="titulo-ayuda">
       <h2 id="titulo-ayuda">¿Qué pasa después?</h2>
-      <article>
-        <h3>Notificación</h3>
-        <p>El personal del refugio recibe el caso y asigna un rescatista y un veterinario.</p>
-      </article>
-      <article>
-        <h3>Seguimiento</h3>
-        <p>Puedes consultar el estado del caso en la sección <a href="rescates.html">Casos registrados</a>.</p>
-      </article>
-    </section>
+<div class="grid-cards">
+            <article class="card stat-card">
+          <div class="card-body">
+            <h3 class="card-title">Notificación</h3>
+            <p class="card-text">El personal del refugio recibe el caso y asigna un rescatista y un veterinario.</p>
+          </div>
+        </article>
+      <article class="card stat-card">
+          <div class="card-body">
+            <h3 class="card-title">Seguimiento</h3>
+            <p class="card-text">Puedes consultar el estado del caso en la sección <a href="rescates.html">Casos registrados</a>.</p>
+          </div>
+        </article>
+    </div>
+      </section>
 
   </main>
 
-  <footer>
+  <footer class="site-footer">
+    <div class="container">
     <p>&copy; 2026 SICRA – Sistema de Control de Rescate y Adopción Animal.</p>
     <address>
       Contacto: <a href="mailto:contacto@sicra.example">contacto@sicra.example</a> |
       Tel.: 04 000 0000 | Guayaquil, Ecuador
     </address>
+  </div>
   </footer>
 
 </body>

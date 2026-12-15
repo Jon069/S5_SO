@@ -1,0 +1,113 @@
+/* ==========================================================
+   LAYOUT RESPONSIVE - SICRA (Actividad 6)
+   Se carga DESPUÉS de ui-kit/style.css y usa sus variables.
+   Enfoque mobile-first: estilos base = móvil; media queries
+   para tablet y escritorio.
+   ========================================================== */
+
+img { max-width: 100%; height: auto; }
+
+/* 1. ENCABEZADO Y NAVEGACIÓN (Flexbox) ---------------------- */
+.site-header { background: var(--color-secondary); color: #fff; }
+.header-inner {
+  display: flex;
+  flex-direction: column;   /* móvil: logo arriba, menú debajo */
+  gap: var(--space-2);
+}
+.brand { display: flex; align-items: center; gap: var(--space-2); }
+.brand h1 { margin: 0; font-size: var(--fs-xl); }
+.brand p { margin: 0; font-size: var(--fs-sm); opacity: 0.85; }
+
+.nav-list { display: flex; flex-direction: column; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.nav-list a {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+.nav-list a:hover { background: rgba(255, 255, 255, 0.15); }
+.nav-list a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.nav-list a[aria-current="page"] { background: var(--color-primary); }
+
+/* 2. CONTENIDO PRINCIPAL ------------------------------------- */
+main { padding-block: var(--space-3); }
+main > section { margin-bottom: var(--space-4); }
+.hero {
+  background: var(--color-surface);
+  border-left: 6px solid var(--color-primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-3);
+}
+a { color: var(--color-primary); }
+
+/* 3. DASHBOARD: grilla de tarjetas (CSS Grid) ----------------- */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+.stat-card strong { display: block; font-size: 2.25rem; line-height: 1.1; color: var(--color-primary); }
+.stat-card .card-text { margin: 0; }
+
+.activity-list { margin: 0; padding: var(--space-3); list-style: none; background: var(--color-surface); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+.activity-list li { padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); }
+.activity-list li:last-child { border-bottom: 0; }
+
+/* 4. FORMULARIO ----------------------------------------------- */
+fieldset { min-width: 0; margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border: 1.5px solid var(--color-border); border-radius: var(--radius); }
+legend { padding: 0 0.5rem; font-weight: 700; color: var(--color-primary); }
+textarea.form-control { resize: vertical; }
+.form-check { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.form-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-primary); }
+.form-actions { display: flex; flex-direction: column; gap: var(--space-1); }
+
+/* 5. TABLA ----------------------------------------------------- */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table caption { text-align: left; font-weight: 700; padding-bottom: var(--space-1); }
+.table th, .table td { padding: 0.7rem 0.8rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+.table thead th { background: var(--color-secondary); color: #fff; white-space: nowrap; }
+.table tbody tr:hover { background: var(--color-info-bg); }
+.table .badge { border-radius: 12px; line-height: 1.3; }   /* badges largos pueden partirse en 2 líneas */
+
+/* Móvil y tablet (hasta 991px): cada fila se convierte en una tarjeta,
+   porque la tabla de 8 columnas necesita ~860px de ancho útil */
+@media (max-width: 991px) {
+  .table caption { display: block; width: 100%; }
+  .table thead { position: absolute; left: -9999px; }   /* oculto visualmente, accesible */
+  .table, .table tbody, .table tr, .table th, .table td { display: block; width: 100%; }
+  .table tr { margin-bottom: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
+  .table th, .table td { display: flex; justify-content: space-between; gap: var(--space-2); text-align: right; border-bottom: 1px solid var(--color-border); }
+  .table td::before, .table tbody th::before { content: attr(data-label); font-weight: 700; text-align: left; color: var(--color-muted); }
+  .table tbody th { background: var(--color-info-bg); color: var(--color-text); }
+}
+
+/* 6. INFORMACIÓN COMPLEMENTARIA -------------------------------- */
+.info-grid { display: grid; gap: var(--space-3); }
+.flow { margin: 0; padding-left: 1.25rem; }
+.flow li { margin-bottom: 0.25rem; }
+.legend { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem 1rem; align-items: center; margin: 0; }
+.legend dd { margin: 0; }
+
+/* 7. PIE DE PÁGINA --------------------------------------------- */
+.site-footer { background: var(--color-secondary); color: #fff; font-size: var(--fs-sm); }
+.site-footer a { color: #fff; }
+.site-footer p, .site-footer address { margin: 0 0 0.25rem; font-style: normal; }
+
+/* ==========================================================
+   BREAKPOINT TABLET / ESCRITORIO  (≥ 768px)
+   ========================================================== */
+@media (min-width: 768px) {
+  .header-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+  .nav-list { flex-direction: row; }
+  .form-actions { flex-direction: row; }
+  .info-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+@media (max-width: 767px) {
+  .container { padding: var(--space-2); }
+  .hero .btn, .form-actions .btn { width: 100%; text-align: center; }
+}
