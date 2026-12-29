@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "SICRA API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "id",
+      "value": "PEGAR_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Crear",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/rescates",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titulo\": \"Perro herido\",\n  \"descripcion\": \"Pata lesionada\",\n  \"categoria\": \"Perro\",\n  \"urgencia\": \"Alta\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Listar",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/rescates",
+        "header": []
+      }
+    },
+    {
+      "name": "3. Buscar",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/rescates/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "4. Actualizar",
+      "request": {
+        "method": "PUT",
+        "url": "{{base}}/rescates/{{id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"estado\": \"En Tratamiento\"\n}"
+        }
+      }
+    },
+    {
+      "name": "5. Eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base}}/rescates/{{id}}",
+        "header": []
+      }
+    }
+  ]
+}
