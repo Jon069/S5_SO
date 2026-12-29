@@ -2,4 +2,4 @@
 export const API_URL =
   location.hostname === 'localhost'
     ? 'http://localhost:3000/rescates'
-    : 'https://CAMBIAR.onrender.com/rescates';
+    : 'https://sicra-api.onrender.com/rescates';
