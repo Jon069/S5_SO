@@ -1,0 +1,287 @@
+/* ==========================================================
+   UI KIT - SICRA (Sistema de Control de Rescate y Adopción Animal)
+   Actividad 5 · Design System con CSS3 puro
+   ========================================================== */
+
+/* 1. VARIABLES DEL DESIGN SYSTEM ---------------------------- */
+:root {
+  /* Paleta corporativa */
+  --color-primary: #1f5f5b;
+  --color-primary-dark: #164744;
+  --color-secondary: #2b3a55;
+  --color-secondary-dark: #1d2840;
+  --color-success: #2e7d4f;
+  --color-success-bg: #e3f3e9;
+  --color-danger: #b3261e;
+  --color-danger-dark: #8c1d17;
+  --color-danger-bg: #fbe6e4;
+  --color-warning: #8a5300;
+  --color-warning-bg: #fdf0d5;
+  --color-info-bg: #e4ecf7;
+
+  /* Neutros */
+  --color-bg: #f5f6f3;
+  --color-surface: #ffffff;
+  --color-text: #1c2321;
+  --color-muted: #5c6663;
+  --color-border: #c9d0cc;
+
+  /* Tipografía */
+  --font-base: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+
+  /* Espaciado, radios y sombras */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --radius: 8px;
+  --shadow-card: 0 2px 4px rgba(28, 35, 33, 0.08), 0 8px 20px rgba(28, 35, 33, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(31, 95, 91, 0.35);
+}
+
+/* 2. BASE ---------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 var(--space-2); }
+h1 { font-size: var(--fs-xl); }
+h2 { font-size: var(--fs-lg); }
+
+/* 3. BOTONES ------------------------------------------------- */
+/* .btn contiene lo común; las variantes solo cambian colores */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+.btn:focus-visible,
+.btn:focus { outline: none; box-shadow: var(--shadow-focus); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary { background: var(--color-primary); }
+.btn-primary:hover { background: var(--color-primary-dark); }
+
+.btn-secondary { background: var(--color-surface); color: var(--color-secondary); border-color: var(--color-secondary); }
+.btn-secondary:hover { background: var(--color-secondary); color: #fff; }
+
+.btn-danger { background: var(--color-danger); }
+.btn-danger:hover { background: var(--color-danger-dark); }
+.btn-danger:focus { box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.35); }
+
+/* 4. FORMULARIOS --------------------------------------------- */
+.form-group { margin-bottom: var(--space-2); }
+
+.form-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font: inherit;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-control:hover { border-color: var(--color-muted); }
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus); /* sombreado al hacer clic */
+}
+.form-control::placeholder { color: var(--color-muted); }
+
+/* 5. TARJETAS ------------------------------------------------ */
+.card {
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.card-img { display: block; width: 100%; height: 160px; object-fit: cover; background: var(--color-info-bg); }
+.card-body { padding: var(--space-3); }
+.card-title { margin: 0 0 0.25rem; font-size: var(--fs-lg); }
+.card-text { margin: 0 0 var(--space-2); color: var(--color-muted); }
+.card-footer { display: flex; gap: var(--space-1); flex-wrap: wrap; padding: 0 var(--space-3) var(--space-3); }
+
+/* 6. BADGES DE URGENCIA / ESTADO ------------------------------ */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  border-radius: 999px;
+}
+.badge-alta  { background: var(--color-danger-bg);  color: var(--color-danger); }
+.badge-media { background: var(--color-warning-bg); color: var(--color-warning); }
+.badge-baja  { background: var(--color-success-bg); color: var(--color-success); }
+.badge-estado { background: var(--color-info-bg);   color: var(--color-secondary); }
+
+/* Estados del flujo de rescate (SICRA) */
+.badge-reportado   { background: #e7eae8; color: #3d4744; }
+.badge-en-rescate  { background: var(--color-info-bg); color: var(--color-secondary); }
+.badge-veterinaria { background: var(--color-warning-bg); color: var(--color-warning); }
+.badge-disponible  { background: var(--color-success-bg); color: var(--color-success); }
+.badge-adoptado    { background: var(--color-primary); color: #fff; }
+
+/* 7. LAYOUT DE LA PÁGINA DE DEMOSTRACIÓN ----------------------- */
+.container { max-width: 1000px; margin: 0 auto; padding: var(--space-3); }
+.demo-header { background: var(--color-secondary); color: #fff; }
+.demo-header p { margin: 0; opacity: 0.85; }
+.demo-section { margin-bottom: var(--space-4); }
+.demo-box { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius); padding: var(--space-3); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-3); }
+
+/* Responsive: en móvil, los botones ocupan todo el ancho */
+@media (max-width: 600px) {
+  .row .btn { width: 100%; text-align: center; }
+}
+
+/* Respeta a quienes prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+/* ==========================================================
+   LAYOUT RESPONSIVE - SICRA (Actividad 6)
+   Se carga DESPUÉS de ui-kit/style.css y usa sus variables.
+   Enfoque mobile-first: estilos base = móvil; media queries
+   para tablet y escritorio.
+   ========================================================== */
+
+img { max-width: 100%; height: auto; }
+
+/* 1. ENCABEZADO Y NAVEGACIÓN (Flexbox) ---------------------- */
+.site-header { background: var(--color-secondary); color: #fff; }
+.header-inner {
+  display: flex;
+  flex-direction: column;   /* móvil: logo arriba, menú debajo */
+  gap: var(--space-2);
+}
+.brand { display: flex; align-items: center; gap: var(--space-2); }
+.brand h1 { margin: 0; font-size: var(--fs-xl); }
+.brand p { margin: 0; font-size: var(--fs-sm); opacity: 0.85; }
+
+.nav-list { display: flex; flex-direction: column; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+.nav-list a {
+  display: block;
+  padding: 0.6rem 1rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: var(--radius);
+}
+.nav-list a:hover { background: rgba(255, 255, 255, 0.15); }
+.nav-list a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.nav-list a[aria-current="page"] { background: var(--color-primary); }
+
+/* 2. CONTENIDO PRINCIPAL ------------------------------------- */
+main { padding-block: var(--space-3); }
+main > section { margin-bottom: var(--space-4); }
+.hero {
+  background: var(--color-surface);
+  border-left: 6px solid var(--color-primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-3);
+}
+a { color: var(--color-primary); }
+
+/* 3. DASHBOARD: grilla de tarjetas (CSS Grid) ----------------- */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+.stat-card strong { display: block; font-size: 2.25rem; line-height: 1.1; color: var(--color-primary); }
+.stat-card .card-text { margin: 0; }
+
+.activity-list { margin: 0; padding: var(--space-3); list-style: none; background: var(--color-surface); border-radius: var(--radius); box-shadow: var(--shadow-card); }
+.activity-list li { padding: 0.6rem 0; border-bottom: 1px solid var(--color-border); }
+.activity-list li:last-child { border-bottom: 0; }
+
+/* 4. FORMULARIO ----------------------------------------------- */
+fieldset { min-width: 0; margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border: 1.5px solid var(--color-border); border-radius: var(--radius); }
+legend { padding: 0 0.5rem; font-weight: 700; color: var(--color-primary); }
+textarea.form-control { resize: vertical; }
+.form-check { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.form-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--color-primary); }
+.form-actions { display: flex; flex-direction: column; gap: var(--space-1); }
+
+/* 5. TABLA ----------------------------------------------------- */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table caption { text-align: left; font-weight: 700; padding-bottom: var(--space-1); }
+.table th, .table td { padding: 0.7rem 0.8rem; text-align: left; border-bottom: 1px solid var(--color-border); }
+.table thead th { background: var(--color-secondary); color: #fff; white-space: nowrap; }
+.table tbody tr:hover { background: var(--color-info-bg); }
+.table .badge { border-radius: 12px; line-height: 1.3; }   /* badges largos pueden partirse en 2 líneas */
+
+/* Móvil y tablet (hasta 991px): cada fila se convierte en una tarjeta,
+   porque la tabla de 8 columnas necesita ~860px de ancho útil */
+@media (max-width: 991px) {
+  .table caption { display: block; width: 100%; }
+  .table thead { position: absolute; left: -9999px; }   /* oculto visualmente, accesible */
+  .table, .table tbody, .table tr, .table th, .table td { display: block; width: 100%; }
+  .table tr { margin-bottom: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); overflow: hidden; }
+  .table th, .table td { display: flex; justify-content: space-between; gap: var(--space-2); text-align: right; border-bottom: 1px solid var(--color-border); }
+  .table td::before, .table tbody th::before { content: attr(data-label); font-weight: 700; text-align: left; color: var(--color-muted); }
+  .table tbody th { background: var(--color-info-bg); color: var(--color-text); }
+}
+
+/* 6. INFORMACIÓN COMPLEMENTARIA -------------------------------- */
+.info-grid { display: grid; gap: var(--space-3); }
+.flow { margin: 0; padding-left: 1.25rem; }
+.flow li { margin-bottom: 0.25rem; }
+.legend { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem 1rem; align-items: center; margin: 0; }
+.legend dd { margin: 0; }
+
+/* 7. PIE DE PÁGINA --------------------------------------------- */
+.site-footer { background: var(--color-secondary); color: #fff; font-size: var(--fs-sm); }
+.site-footer a { color: #fff; }
+.site-footer p, .site-footer address { margin: 0 0 0.25rem; font-style: normal; }
+
+/* ==========================================================
+   BREAKPOINT TABLET / ESCRITORIO  (≥ 768px)
+   ========================================================== */
+@media (min-width: 768px) {
+  .header-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+  .nav-list { flex-direction: row; }
+  .form-actions { flex-direction: row; }
+  .info-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+@media (max-width: 767px) {
+  .container { padding: var(--space-2); }
+  .hero .btn, .form-actions .btn { width: 100%; text-align: center; }
+}
+
+/* Actividad 9: avisos y acciones */
+.aviso { padding: var(--space-2); border-radius: var(--radius); background: var(--color-info-bg); }
+.aviso-error { background: var(--color-danger-bg); color: var(--color-danger); }
+.aviso-ok { background: var(--color-success-bg); color: var(--color-success); }
+td .form-control { min-width: 9rem; }
